@@ -1,0 +1,21 @@
+match_id,inning,batting_team,bowling_team,over,ball,batter,non_striker,bowler,is_super_over,wide_runs,bye_runs,legbye_runs,noball_runs,penalty_runs,batsman_runs,extra_runs,total_runs,player_dismissed,dismissal_kind,fielder
+1001,1,Mumbai Indians,Royal Challengers Bangalore,0,1,RG Sharma,Ishan Kishan,Mohammed Siraj,0,0,0,0,0,0,4,0,4,,,
+1001,1,Mumbai Indians,Royal Challengers Bangalore,0,2,RG Sharma,Ishan Kishan,Mohammed Siraj,0,1,0,0,0,0,0,1,1,,,
+1001,1,Mumbai Indians,Royal Challengers Bangalore,0,,RG Sharma,Ishan Kishan,Mohammed Siraj,0,0,0,0,0,0,6,0,6,,,
+1001,1,Mumbai Indians,Royal Challengers Bangalore,0,4,RG Sharma,Ishan Kishan,Mohammed Siraj,0,0,0,0,0,0,0,0,0,RG Sharma,caught,V Kohli
+1001,2,Royal Challengers Bangalore,Mumbai Indians,0,1,V Kohli,Faf du Plessis,JJ Bumrah,0,0,0,0,0,0,1,0,1,,,
+1001,2,Royal Challengers Bangalore,Mumbai Indians,0,2,Faf du Plessis,V Kohli,JJ Bumrah,0,0,0,0,1,0,4,1,5,,,
+1001,2,Royal Challengers Bangalore,Mumbai Indians,0,3,Faf du Plessis,V Kohli,JJ Bumrah,0,0,1,0,0,0,0,1,1,,,
+1001,2,Royal Challengers Bangalore,Mumbai Indians,0,4,V Kohli,Faf du Plessis,JJ Bumrah,0,0,0,0,0,0,4,0,4,,,
+1001,2,Royal Challengers Bangalore,Mumbai Indians,0,5,V Kohli,Faf du Plessis,JJ Bumrah,0,0,0,0,0,0,6,0,6,,,
+1002,1,Chennai Super Kings,Delhi Daredevils,18,1,MS Dhoni,RA Jadeja,A Nortje,0,0,0,0,0,0,6,0,6,,,
+1002,1,Chennai Super Kings,Delhi Daredevils,18,2,MS Dhoni,RA Jadeja,A Nortje,0,0,0,0,0,0,4,0,4,,,
+1002,1,Chennai Super Kings,Delhi Daredevils,18,3,MS Dhoni,RA Jadeja,A Nortje,0,0,0,0,0,0,1,0,1,,,
+1002,1,Chennai Super Kings,Delhi Daredevils,18,4,RA Jadeja,MS Dhoni,A Nortje,0,0,0,0,0,0,0,0,0,RA Jadeja,run out,DA Warner
+1002,1,Chennai Super Kings,Delhi Daredevils,18,5,MS Dhoni,DJ Bravo,A Nortje,0,0,0,0,0,0,0,0,0,DJ Bravo,retired hurt,
+1003,1,Kings XI Punjab,Gujarat Titans,10,1,S Dhawan,JM Bairstow,Rashid Khan,0,0,0,0,0,0,0,0,0,S Dhawan,lbw,
+1003,1,Kings XI Punjab,Gujarat Titans,10,2,JM Bairstow,LS Livingstone,Rashid Khan,0,0,0,0,0,0,0,0,0,JM Bairstow,bowled,
+1003,1,Kings XI Punjab,Gujarat Titans,10,3,LS Livingstone,Jitesh Sharma,Rashid Khan,0,0,0,0,0,0,1,0,1,,,
+1003,2,Gujarat Titans,Kings XI Punjab,15,1,Shubman Gill,Rashid Khan,Arshdeep Singh,0,0,0,0,0,0,4,0,4,,,
+1003,2,Gujarat Titans,Kings XI Punjab,15,2,Shubman Gill,Rashid Khan,Arshdeep Singh,0,0,0,0,0,0,6,0,6,,,
+1003,3,Gujarat Titans,Kings XI Punjab,0,1,Rashid Khan,Shubman Gill,Arshdeep Singh,1,0,0,0,0,0,6,0,6,,,

@@ -1,0 +1,60 @@
+{
+  "name": "IPL Sports Analytics Theme",
+  "dataColors": [
+    "#0B1F3A",
+    "#F5A623",
+    "#1E88E5",
+    "#10B981",
+    "#EF4444",
+    "#8B5CF6",
+    "#06B6D4",
+    "#F97316"
+  ],
+  "background": "#F4F6FA",
+  "foreground": "#0F172A",
+  "tableAccent": "#0B1F3A",
+  "good": "#10B981",
+  "neutral": "#F5A623",
+  "bad": "#EF4444",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 8
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": { "solid": { "color": "#0B1F3A" } }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#0B1F3A" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 26
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#64748B" } },
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}

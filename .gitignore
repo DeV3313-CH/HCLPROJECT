@@ -1,0 +1,30 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw & processed Kaggle datasets (download locally per README)
+data/raw/*.csv
+data/processed/*.csv
+
+# Keep sample, reference data, and folder placeholders tracked
+!data/reference/*.csv
+!data/sample/*.csv
+!.gitkeep
+
+# Power BI temporary/lock files
+powerbi/*.tmp
+powerbi/~$*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,275 @@
+-- ============================================================================
+-- IPL Player Performance Dashboard — DAX Measure Library
+-- ============================================================================
+-- Model Assumptions:
+--   Fact tables: FACT_DELIVERIES, FACT_BATTING_INNINGS, FACT_BOWLING_INNINGS
+--   Dimensions : DIM_PLAYER, DIM_SEASON, DIM_TEAM, DIM_VENUE, DIM_MATCH
+--   Disconnected Comparison Slicer Tables: DIM_PLAYER_A, DIM_PLAYER_B
+--   All official career/season metrics filter is_super_over = 0
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. Core Batting Measures
+-- ----------------------------------------------------------------------------
+Total Runs =
+CALCULATE(
+    SUM(FACT_BATTING_INNINGS[runs_scored]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Batting Innings =
+CALCULATE(
+    COUNTROWS(FACT_BATTING_INNINGS),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Not Outs =
+CALCULATE(
+    SUM(FACT_BATTING_INNINGS[is_not_out]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Dismissals =
+CALCULATE(
+    SUM(FACT_BATTING_INNINGS[is_out]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Balls Faced =
+CALCULATE(
+    SUM(FACT_BATTING_INNINGS[balls_faced]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Batting Average =
+DIVIDE([Total Runs], [Dismissals], BLANK())
+
+Batting Strike Rate =
+DIVIDE([Total Runs], [Balls Faced], BLANK()) * 100
+
+Highest Score =
+CALCULATE(
+    MAX(FACT_BATTING_INNINGS[runs_scored]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Highest Score Label =
+VAR MaxRuns = [Highest Score]
+VAR WasNotOut =
+    CALCULATE(
+        MAX(FACT_BATTING_INNINGS[is_not_out]),
+        FACT_BATTING_INNINGS[is_super_over] = 0,
+        FACT_BATTING_INNINGS[runs_scored] = MaxRuns
+    )
+RETURN
+IF(ISBLANK(MaxRuns), BLANK(), FORMAT(MaxRuns, "0") & IF(WasNotOut = 1, "*", ""))
+
+Fifties (50s) =
+CALCULATE(
+    COUNTROWS(FACT_BATTING_INNINGS),
+    FACT_BATTING_INNINGS[is_super_over] = 0,
+    FACT_BATTING_INNINGS[runs_scored] >= 50,
+    FACT_BATTING_INNINGS[runs_scored] < 100
+)
+
+Hundreds (100s) =
+CALCULATE(
+    COUNTROWS(FACT_BATTING_INNINGS),
+    FACT_BATTING_INNINGS[is_super_over] = 0,
+    FACT_BATTING_INNINGS[runs_scored] >= 100
+)
+
+Total Fours =
+CALCULATE(
+    SUM(FACT_BATTING_INNINGS[fours]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Total Sixes =
+CALCULATE(
+    SUM(FACT_BATTING_INNINGS[sixes]),
+    FACT_BATTING_INNINGS[is_super_over] = 0
+)
+
+Boundary % =
+DIVIDE(([Total Fours] * 4) + ([Total Sixes] * 6), [Total Runs], BLANK()) * 100
+
+-- ----------------------------------------------------------------------------
+-- 2. Core Bowling Measures
+-- ----------------------------------------------------------------------------
+Bowling Innings =
+CALCULATE(
+    COUNTROWS(FACT_BOWLING_INNINGS),
+    FACT_BOWLING_INNINGS[is_super_over] = 0
+)
+
+Legal Balls Bowled =
+CALCULATE(
+    SUM(FACT_BOWLING_INNINGS[legal_balls_bowled]),
+    FACT_BOWLING_INNINGS[is_super_over] = 0
+)
+
+Overs Bowled Display =
+VAR Balls = [Legal Balls Bowled]
+RETURN
+IF(ISBLANK(Balls), BLANK(), FORMAT(QUOTIENT(Balls, 6), "0") & "." & FORMAT(MOD(Balls, 6), "0"))
+
+Runs Conceded =
+CALCULATE(
+    SUM(FACT_BOWLING_INNINGS[runs_conceded]),
+    FACT_BOWLING_INNINGS[is_super_over] = 0
+)
+
+Total Wickets =
+CALCULATE(
+    SUM(FACT_BOWLING_INNINGS[wickets_taken]),
+    FACT_BOWLING_INNINGS[is_super_over] = 0
+)
+
+Bowling Economy =
+DIVIDE([Runs Conceded], DIVIDE([Legal Balls Bowled], 6, 0), BLANK())
+
+Bowling Average =
+DIVIDE([Runs Conceded], [Total Wickets], BLANK())
+
+Bowling Strike Rate =
+DIVIDE([Legal Balls Bowled], [Total Wickets], BLANK())
+
+Dot Ball % =
+VAR Dots =
+    CALCULATE(
+        SUM(FACT_BOWLING_INNINGS[dot_balls]),
+        FACT_BOWLING_INNINGS[is_super_over] = 0
+    )
+RETURN
+DIVIDE(Dots, [Legal Balls Bowled], BLANK()) * 100
+
+-- ----------------------------------------------------------------------------
+-- 3. Tie-Aware Ranking Measures (DENSE Rank within Current Filter Context)
+-- ----------------------------------------------------------------------------
+Season Batting Rank (Dense) =
+IF(
+    HASONEVALUE(DIM_PLAYER[player_name]) && [Total Runs] > 0,
+    RANKX(
+        ALLSELECTED(DIM_PLAYER[player_name]),
+        [Total Runs],
+        ,
+        DESC,
+        Dense
+    ),
+    BLANK()
+)
+
+Season Bowling Rank (Dense) =
+IF(
+    HASONEVALUE(DIM_PLAYER[player_name]) && [Total Wickets] > 0,
+    RANKX(
+        ALLSELECTED(DIM_PLAYER[player_name]),
+        [Total Wickets],
+        ,
+        DESC,
+        Dense
+    ),
+    BLANK()
+)
+
+-- ----------------------------------------------------------------------------
+-- 4. Phase Drill-Down Measures (Uses FACT_DELIVERIES)
+-- ----------------------------------------------------------------------------
+Phase Runs =
+CALCULATE(
+    SUM(FACT_DELIVERIES[batsman_runs]),
+    FACT_DELIVERIES[is_super_over] = 0
+)
+
+Phase Strike Rate =
+VAR Balls =
+    CALCULATE(
+        SUM(FACT_DELIVERIES[batter_legal_ball_flag]),
+        FACT_DELIVERIES[is_super_over] = 0
+    )
+RETURN
+DIVIDE([Phase Runs], Balls, BLANK()) * 100
+
+Phase Economy =
+VAR Runs =
+    CALCULATE(
+        SUM(FACT_DELIVERIES[bowler_runs_conceded]),
+        FACT_DELIVERIES[is_super_over] = 0
+    )
+VAR Balls =
+    CALCULATE(
+        SUM(FACT_DELIVERIES[bowler_legal_ball_flag]),
+        FACT_DELIVERIES[is_super_over] = 0
+    )
+RETURN
+DIVIDE(Runs, DIVIDE(Balls, 6, 0), BLANK())
+
+-- ----------------------------------------------------------------------------
+-- 5. Player Comparison Page Measures (Player A vs Player B Disconnected Slicers)
+-- ----------------------------------------------------------------------------
+Player A Name = SELECTEDVALUE(DIM_PLAYER_A[player_name], "Select Player A")
+Player B Name = SELECTEDVALUE(DIM_PLAYER_B[player_name], "Select Player B")
+
+Player A Runs =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_A[player_name])
+RETURN
+CALCULATE([Total Runs], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player B Runs =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_B[player_name])
+RETURN
+CALCULATE([Total Runs], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player A Batting Avg =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_A[player_name])
+RETURN
+CALCULATE([Batting Average], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player B Batting Avg =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_B[player_name])
+RETURN
+CALCULATE([Batting Average], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player A Strike Rate =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_A[player_name])
+RETURN
+CALCULATE([Batting Strike Rate], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player B Strike Rate =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_B[player_name])
+RETURN
+CALCULATE([Batting Strike Rate], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player A Not Outs =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_A[player_name])
+RETURN
+CALCULATE([Not Outs], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player B Not Outs =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_B[player_name])
+RETURN
+CALCULATE([Not Outs], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player A Wickets =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_A[player_name])
+RETURN
+CALCULATE([Total Wickets], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player B Wickets =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_B[player_name])
+RETURN
+CALCULATE([Total Wickets], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player A Economy =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_A[player_name])
+RETURN
+CALCULATE([Bowling Economy], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Player B Economy =
+VAR SelPlayer = SELECTEDVALUE(DIM_PLAYER_B[player_name])
+RETURN
+CALCULATE([Bowling Economy], TREATAS({SelPlayer}, DIM_PLAYER[player_name]))
+
+Runs Delta (A - B) = [Player A Runs] - [Player B Runs]
+Wickets Delta (A - B) = [Player A Wickets] - [Player B Wickets]

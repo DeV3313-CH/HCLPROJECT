@@ -1,0 +1,7 @@
+OPTIONS (SKIP=1)
+LOAD DATA
+INFILE '../../data/processed/dim_venue.csv'
+APPEND INTO TABLE DIM_VENUE
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(venue_id, venue_name, city)

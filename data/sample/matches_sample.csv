@@ -1,0 +1,4 @@
+id,season,city,date,team1,team2,toss_winner,toss_decision,result,dl_applied,winner,win_by_runs,win_by_wickets,player_of_match,venue,umpire1,umpire2,umpire3
+1001,2023,Bengaluru,2023-04-02,Royal Challengers Bangalore,Mumbai Indians,Royal Challengers Bangalore,field,normal,0,Royal Challengers Bangalore,0,8,V Kohli,M Chinnaswamy Stadium,Nitin Menon,Tapan Sharma,
+1002,2023,Chennai,2023-04-03,Chennai Super Kings,Delhi Daredevils,Delhi Daredevils,field,normal,0,Chennai Super Kings,12,0,MS Dhoni,MA Chidambaram Stadium,Anil Chaudhary,CB Gaffaney,
+1003,2024,Ahmedabad,2024-04-10,Gujarat Titans,Kings XI Punjab,Gujarat Titans,field,tie,0,Gujarat Titans,0,0,Rashid Khan,Narendra Modi Stadium,Nitin Menon,AK Chaudhary,
