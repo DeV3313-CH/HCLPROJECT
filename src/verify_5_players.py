@@ -17,6 +17,12 @@ from pathlib import Path
 import pandas as pd
 
 
+def _safe_ratio(numerator: pd.Series, denominator: pd.Series, scale: float = 1.0) -> pd.Series:
+    """Divide numerator by denominator safely, returning NaN where denominator is 0."""
+    denom_clean = denominator.astype(float).where(denominator != 0)
+    return ((numerator.astype(float) / denom_clean) * scale).round(2)
+
+
 def compute_player_career_summary(
     dim_player: pd.DataFrame,
     fact_bat: pd.DataFrame,
@@ -43,10 +49,8 @@ def compute_player_career_summary(
             not_outs=("is_not_out", "sum"),
         )
     )
-    bat_career["batting_avg"] = (bat_career["runs"] / bat_career["outs"].replace({0: pd.NA})).round(2)
-    bat_career["batting_strike_rate"] = (
-        (bat_career["runs"] / bat_career["balls_faced"].replace({0: pd.NA})) * 100
-    ).round(2)
+    bat_career["batting_avg"] = _safe_ratio(bat_career["runs"], bat_career["outs"])
+    bat_career["batting_strike_rate"] = _safe_ratio(bat_career["runs"], bat_career["balls_faced"], scale=100.0)
 
     bowl_career = (
         bowl.groupby("player_id", as_index=False)
@@ -57,12 +61,8 @@ def compute_player_career_summary(
             wickets=("wickets_taken", "sum"),
         )
     )
-    bowl_career["bowling_avg"] = (
-        bowl_career["runs_conceded"] / bowl_career["wickets"].replace({0: pd.NA})
-    ).round(2)
-    bowl_career["economy_rate"] = (
-        bowl_career["runs_conceded"] / (bowl_career["legal_balls_bowled"].replace({0: pd.NA}) / 6.0)
-    ).round(2)
+    bowl_career["bowling_avg"] = _safe_ratio(bowl_career["runs_conceded"], bowl_career["wickets"])
+    bowl_career["economy_rate"] = _safe_ratio(bowl_career["runs_conceded"], bowl_career["legal_balls_bowled"] / 6.0)
 
     merged = dim_player.merge(bat_career, on="player_id", how="left").merge(bowl_career, on="player_id", how="left")
     return merged

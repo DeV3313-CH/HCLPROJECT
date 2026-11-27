@@ -72,8 +72,8 @@ def test_sample_edge_cases() -> None:
     assert rk["runs_conceded"] == 1
     assert rk["legal_balls_bowled"] == 3
 
-    # JJ Bumrah: 1 + (4 + 1 noball) + (1 bye excluded from bowler runs) + 4 + 6 = 16 runs conceded, 4 legal balls (noball excluded)
-    jb = summary.loc["JJ Bumrah"]
+    # Jasprit Bumrah (normalized from JJ Bumrah): 1 + (4 + 1 noball) + (1 bye excluded from bowler runs) + 4 + 6 = 16 runs conceded, 4 legal balls (noball excluded)
+    jb = summary.loc["Jasprit Bumrah"]
     assert jb["legal_balls_bowled"] == 4
     assert jb["runs_conceded"] == 16
     assert jb["wickets"] == 0

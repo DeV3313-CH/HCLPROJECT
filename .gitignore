@@ -3,8 +3,9 @@ venv/
 .venv/
 env/
 
-# Jupyter Notebook checkpoints
+# Jupyter Notebook checkpoints & test cache
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Byte-compiled / cache
 __pycache__/
@@ -12,13 +13,14 @@ __pycache__/
 *$py.class
 
 # Raw & processed Kaggle datasets (download locally per README)
-data/raw/*.csv
-data/processed/*.csv
+data/raw/*
+data/processed/*
 
 # Keep sample, reference data, and folder placeholders tracked
 !data/reference/*.csv
 !data/sample/*.csv
-!.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
 
 # Power BI temporary/lock files
 powerbi/*.tmp
